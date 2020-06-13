@@ -78,3 +78,7 @@ iface tap0 inet manual
 3. Run `sudo ifup tap0` (or whatever your favourite tool is)
 
 This won't give you NAT, DHCP, the interface will remain purely local. If you want those you can set up a bridge interface etc (which the FETT tool currently has code to do). You can, however, reach the host via 10.0.2.2 from the FPGA, provided you manually set up the interface on the FPGA with an address in 10.0.2.0/24 (I use 10.0.2.15 as it matches what you get with user-mode networking's DHCP server).
+
+# Using GDB
+
+Recent versions can optionally provide a GDB server to connect to. Specify the port to listen on with `--gdb-port <port>` (can be 0, in which case the port bound to will be printed) and connect with GDB using `target remote :<port>` (if your GDB does not default to riscv64 and you do not provide an ELF file on the command line, you will first need to `set architecture riscv:rv64`). You can also pass the `--start-halted` flag to not automatically resume the core after loading the ELF file(s).

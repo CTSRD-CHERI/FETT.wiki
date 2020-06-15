@@ -14,7 +14,7 @@ For running these bitstreams:
 3. Follow "Setting up development tools" in the README
 4. Follow "Setting up FPGA" in the READ (aws-fpga should be cloned somewhere from https://github.com/aws/aws-fpga)
 5. Follow "Install connectal and load drivers" in the README (the pre-packaged versions should be up-to-date, or you can install from source, which requires the `hw/connectal` submodule to be initialised)
-6. Follow "Building and running ssith_aws_fpga on FPGA", taking note of the comment about compiling the right device tree
+6. Follow "Building and running ssith_aws_fpga on FPGA" (you will need the `src/RISCV_gdbstub` submodule initialised), taking note of the comment about compiling the right device tree
 
 [1] The AMI has a significantly older kernel than what is currently in their archive, and currently the Connectal drivers are not compatible with the older kernel. Moreover, the first time you reboot you will have the newer kernel, so if you build any modules _before_ doing so, they will no longer work once rebooted into the new kernel. Installing the packages will auto-rebuild for newer kernels so that is no longer a problem, but you still need to be on the newer kernel.
 

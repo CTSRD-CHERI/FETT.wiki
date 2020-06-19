@@ -1,4 +1,3 @@
-# Building FETT Images
 We publish three main software images for FETT:
 * A BBL image
 * CheriBSD kernel

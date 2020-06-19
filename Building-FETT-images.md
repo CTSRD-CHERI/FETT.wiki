@@ -1,0 +1,28 @@
+# Building FETT Images
+We publish three main software images for FETT:
+* A BBL image
+* CheriBSD kernel
+* A CheriBSD root disk image
+
+All of these are build with [`cheribuild`](https://github.com/CTSRD-CHERI/cheribuild).  The process is as follows:
+
+## BBL
+Build a suitable BBL with the command `cheribuild bbl-gfe`.
+
+## CheriBSD kernel
+For hardware platforms the kernel is CHERI_FETT.  It can be built by adding `--cheribsd/kernel-config CHERI_FETT` to the `cheribuild cheribsd-riscv64-purecap` command below.
+
+## CheriBSD root filesystem
+In principle `cheribuild disk-image-fett -d` will build everything strictly required.  In practice that's a lot of things to build and that results in a disk image that does not contain `gdb`. A less automatic process breaks out the core steps (note that you will want to add `-d` to the first `cheribsd-riscv64-purecap` to get a toolchain:
+```
+cheribuild cheribsd-riscv64-purecap --cheribsd/auto-var-init=zero
+cheribuild cheribsd-riscv64-hybrid
+cheribuild gdb-riscv64-hybrid
+cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
+cheribuild disk-image-fett
+```
+Without the `--cheribsd/kernel-config CHERI_FETT` option listed above this will result in an image and kernel suitable for booting with QEMU.  This can be done with
+```
+cheribuild run-fett
+```
+Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries.

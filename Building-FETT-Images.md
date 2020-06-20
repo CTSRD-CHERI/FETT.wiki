@@ -6,7 +6,7 @@ We publish three main software images for FETT:
 All of these are build with [`cheribuild`](https://github.com/CTSRD-CHERI/cheribuild).  The process is as follows:
 
 ## BBL
-Build a suitable BBL with the command `cheribuild bbl-gfe`.
+Build a suitable BBL with the command `cheribuild bbl-gfe`.  In a default configuration the built BBL will be installed in `~/cheri/output/sdk/bbl-gfe/riscv64-purecap/bbl`.
 
 ## CheriBSD kernel
 For hardware platforms the kernel is CHERI_FETT.  It can be built by adding `--cheribsd/kernel-config CHERI_FETT` to the `cheribuild cheribsd-riscv64-purecap` command below.

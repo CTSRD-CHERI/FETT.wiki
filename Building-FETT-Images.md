@@ -20,10 +20,12 @@ cheribuild gdb-riscv64-hybrid
 cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
 cheribuild disk-image-fett
 ```
-Without the `--cheribsd/kernel-config CHERI_FETT` option listed above this will result in an image and kernel suitable for booting with QEMU.  This can be done with
+This this will result in an image and kernel suitable for booting with QEMU or on an F1 instance.  Booting in QEMU can be done with
 ```
 cheribuild run-fett
 ```
+The completed image can be found at `~/cheri/output/fett-cheribsd-riscv64-purecap.img`.
+
 Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries.
 
 The `fett-config` and `fett-voting` targets currently require repos which are not open source.  We hope to correct this in the future.  If they are skipped a bootable image will result, but the voting system will not run and startup and configure files for FETT binaries will be missing.

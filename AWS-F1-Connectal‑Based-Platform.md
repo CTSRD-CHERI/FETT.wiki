@@ -3,7 +3,7 @@ This design is completely open-source, and can be found at https://github.com/ac
 For the Connectal-based design, I have managed to produce the following AFIs that pass timing:
 
 * GFE (called src_AWS_P2): agfi-028129ba2ca8ee549
-* SRI-Cambridge (called src_AWS_P2_CHERI): agfi-0f678119e56a8deb3 (SRI/Cambridge people: agfi-00745f6147509dd80 is an experimental bitstream with sentries and medeleg legalisation for the new PTE exception codes, but no LC/SC enforcement)
+* SRI-Cambridge (called src_AWS_P2_CHERI): agfi-0f678119e56a8deb3 (SRI/Cambridge people: agfi-0c2fc747e8c5af960 is an experimental bitstream with sentries and full PTE bits; you will need a new BBL/kernel!)
 
 Both AFIs should be public, and in both us-east-1 (where I have been working) and us-west-2.
 

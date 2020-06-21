@@ -29,3 +29,13 @@ The completed image can be found at `~/cheri/output/fett-cheribsd-riscv64-pureca
 Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries.
 
 The `fett-config` and `fett-voting` targets currently require repos which are not open source.  We hope to correct this in the future.  If they are skipped a bootable image will result, but the voting system will not run and startup and configure files for FETT binaries will be missing.
+
+### Host system specific issues
+On some Ubuntu systems /usr/bin/cc confuses the FreeBSD (and thus CheriBSD) build system's attempt to determine if it is GCC or Clang.  You can work around this by first building LLVM:
+```
+$ cheribuild llvm
+```
+and then adding the following to the cheribuild command line when invoking `cheribsd-*` and disk-image-*` targets:
+```
+$ --clang-path=~/cheri/build/llvm-project-build/bin/clang --clang++-path=~/cheri/build/llvm-project-build/bin/clang++ --clang-cpp-path=~/cheri/build/llvm-project-build/bin/clang-cpp
+```

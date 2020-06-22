@@ -15,7 +15,7 @@ Built as part of the root filesystem below and installed by default at `~/cheri/
 In principle `cheribuild disk-image-fett --cheribsd/auto-var-init=zero -d` should build everything strictly required.  In practice that's a lot of things to build and that results in a disk image that does not contain `gdb`. A less automatic process breaks out the core steps (note that you will want to add `-d` to the first `cheribsd-riscv64-purecap` to get a toolchain:
 ```
 $ cheribuild cheribsd-riscv64-purecap --cheribsd/build-fett-kernels --cheribsd/auto-var-init=zero
-$ cheribuild cheribsd-riscv64-hybrid
+$ cheribuild cheribsd-riscv64-hybrid --cheribsd/auto-var-init=zero
 $ cheribuild gdb-riscv64-hybrid
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
 $ cheribuild disk-image-fett

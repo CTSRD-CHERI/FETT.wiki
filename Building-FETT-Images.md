@@ -18,7 +18,7 @@ $ cheribuild cheribsd-riscv64-purecap --cheribsd/build-fett-kernels --cheribsd/a
 $ cheribuild cheribsd-riscv64-hybrid --cheribsd/auto-var-init=zero
 $ cheribuild gdb-riscv64-hybrid
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
-$ cheribuild disk-image-fett
+$ cheribuild disk-image-fett --clean
 ```
 This this will result in an image and kernel suitable for booting with QEMU or on an F1 instance.  Booting in QEMU can be done with
 ```

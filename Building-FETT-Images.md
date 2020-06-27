@@ -24,7 +24,7 @@ This this will result in an image and kernel suitable for booting with QEMU or o
 ```
 $ cheribuild run-fett
 ```
-The completed image can be found at `~/cheri/output/fett-cheribsd-riscv64-purecap.img`.
+The completed image can be found at `~/cheri/output/fett-cheribsd-riscv64-purecap.img`.  Make sure to save a copy before `run-fett` if you want to publish an image.
 
 Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries.
 
@@ -39,3 +39,6 @@ and then adding the following to the cheribuild command line when invoking `cher
 ```
 $ --clang-path=~/cheri/build/llvm-project-build/bin/clang --clang++-path=~/cheri/build/llvm-project-build/bin/clang++ --clang-cpp-path=~/cheri/build/llvm-project-build/bin/clang-cpp
 ```
+
+# Publishing images
+We've typically distributed BBL and kernels uncompressed as they aren't enormous. File system images exceed 2GiB and compress fairly well.  For best performance, the ZStandard compression algorithm is recommended.  When simply transferring from one system to another the default compression level is a good compromise.  For storage and use by many, `zstd -7` is a decent choice.

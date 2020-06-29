@@ -16,6 +16,7 @@ In principle `cheribuild disk-image-fett --cheribsd/auto-var-init=zero -d` shoul
 ```
 $ cheribuild cheribsd-riscv64-purecap --cheribsd/build-fett-kernels --cheribsd/auto-var-init=zero --cheribsd/with-manpages
 $ cheribuild cheribsd-riscv64-hybrid --cheribsd/auto-var-init=zero
+$ cheribuild bash-riscv64-purecap
 $ cheribuild gdb-riscv64-hybrid
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
 $ cheribuild disk-image-fett --clean

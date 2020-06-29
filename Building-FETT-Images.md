@@ -42,4 +42,4 @@ $ --clang-path=~/cheri/build/llvm-project-build/bin/clang --clang++-path=~/cheri
 ```
 
 # Publishing images
-We've typically distributed BBL and kernels uncompressed as they aren't enormous. File system images exceed 2GiB and compress fairly well.  For best performance, the ZStandard compression algorithm is recommended.  When simply transferring from one system to another the default compression level is a good compromise.  For storage and use by many, `zstd -7` is a decent choice.
+We've typically distributed BBL and kernels uncompressed as they aren't enormous. File system images are currently 10GiB with about 2GiB of contents and compress extremely well.  For best performance, the ZStandard compression algorithm is recommended.  When simply transferring from one system to another the default compression level is a good compromise.  For storage and use by many, `zstd -7` is a decent choice.

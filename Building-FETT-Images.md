@@ -35,7 +35,7 @@ On some Ubuntu systems /usr/bin/cc confuses the FreeBSD (and thus CheriBSD) buil
 ```
 $ cheribuild llvm
 ```
-and then adding the following to the cheribuild command line when invoking `cheribsd-*` and disk-image-*` targets:
+and then adding the following to the cheribuild command line when invoking `cheribsd-*` and `disk-image-*` targets:
 ```
 $ --clang-path=~/cheri/build/llvm-project-build/bin/clang --clang++-path=~/cheri/build/llvm-project-build/bin/clang++ --clang-cpp-path=~/cheri/build/llvm-project-build/bin/clang-cpp
 ```

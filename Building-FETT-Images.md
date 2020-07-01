@@ -12,12 +12,12 @@ Build a suitable BBL with the command `cheribuild bbl-feat`.  In a default confi
 Built as part of the root filesystem below and installed by default at `~/cheri/output/rootfs-riscv64-purecap/boot/kernel.CHERI_FETT/kernel`
 
 ## CheriBSD root filesystem
-In principle `cheribuild disk-image-fett --cheribsd/auto-var-init=zero -d` should build everything strictly required.  In practice that's a lot of things to build and that results in a disk image that does not contain `gdb`. A less automatic process breaks out the core steps (note that you will want to add `-d` to the first `cheribsd-riscv64-purecap` to get a toolchain:
+Ideally we'd have a single target, but due to gdb being hybrid, the first three steps must be performed separately. The last three may be combined into a single command:
 ```
 $ cheribuild cheribsd-fett
 $ cheribuild cheribsd-fett-riscv64-hybrid
-$ cheribuild bash-riscv64-purecap
 $ cheribuild gdb-riscv64-hybrid
+$ cheribuild bash-riscv64-purecap
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
 $ cheribuild disk-image-fett --clean
 ```

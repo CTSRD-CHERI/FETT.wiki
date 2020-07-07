@@ -32,6 +32,12 @@ Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` i
 The `fett-config` and `fett-voting` targets currently require repos which are not open source.  We hope to correct this in the future.  If they are skipped a bootable image will result, but the voting system will not run and startup and configure files for FETT binaries will be missing.
 
 ### Host system specific issues
+#### Unable to find `makefs`
+Sometimes `cheribuild` can't find the `makefs` command when building disk images. You can work around this putting something like the following in the environment (you can search the `~/cheri/build` directory for `makefs` installed under `.../tmp/usr/sbin/` as it will be built for the host):
+```
+MAKEFS_CMD=/home/USERNAME/git/cheri/build/cheribsd-init-zero-riscv64-purecap-build/home/USERNAME/cheri/cheribsd/riscv.riscv64c/tmp/usr/sbin/makefs
+```
+#### Ubuntu `/usr/bin/cc`
 On some Ubuntu systems /usr/bin/cc confuses the FreeBSD (and thus CheriBSD) build system's attempt to determine if it is GCC or Clang.  You can work around this by first building LLVM:
 ```
 $ cheribuild llvm

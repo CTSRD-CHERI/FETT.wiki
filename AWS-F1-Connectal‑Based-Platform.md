@@ -1,6 +1,6 @@
 This design is completely open-source, and can be found at https://github.com/acceleratedtech/ssith-aws-fpga. Below are instructions for how to use pre-built bitstreams. For how to build your own bitstreams, please see the repository's own README, though you will need the relevant licenses available (for Cambridge people, use `XILINXD_LICENSE_FILE=27020@lmserv-xilinx.cl.cam.ac.uk` from within the CL network and a supported version of Vivado not newer than 2019.12; 2019.1 was used to produce the bitstreams below).
 
-For the Connectal-based design, I have managed to produce the following AFIs that pass timing:
+For the Connectal-based design, the following AFIs are my current release versions:
 
 * GFE (called src_AWS_P2): agfi-028129ba2ca8ee549
 * SRI-Cambridge (called src_AWS_P2_CHERI): agfi-067da3348845709e4

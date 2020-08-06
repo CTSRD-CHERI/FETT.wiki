@@ -12,7 +12,7 @@ Build a suitable BBL with the command `cheribuild bbl-fett`.  In a default confi
 Built as part of the root filesystem below and installed by default at `~/cheri/output/rootfs-riscv64-purecap/boot/kernel.CHERI_FETT/kernel`
 
 ## CheriBSD root filesystem
-Ideally we'd have a single target, but due to gdb being hybrid, the first two steps must be performed before the others. The three between `cheribsd-fett-riscv64-hybrid` and `disk-image-fett` may be combined into a single command:
+Ideally we'd have a single target, but due to gdb being hybrid, the first two steps must be performed before the others. The three between `cheribsd-fett-riscv64-hybrid` and `disk-image-fett` may be combined into a single command. To build pure capability kernels, add `--cheribsd-fett/pure-cap-kernel` to the first command line.
 ```
 $ cheribuild cheribsd-fett
 $ cheribuild cheribsd-fett-riscv64-hybrid

@@ -16,7 +16,7 @@ Ideally we'd have a single target, but due to gdb being hybrid, the first two st
 ```
 $ cheribuild cheribsd-fett
 $ cheribuild cheribsd-fett-riscv64-hybrid
-$ cheribuild gdb-riscv64-hybrid
+$ cheribuild kgdb-riscv64-hybrid
 $ cheribuild bash-riscv64-purecap
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
 $ cheribuild disk-image-fett --clean
@@ -27,7 +27,7 @@ $ cheribuild run-fett
 ```
 The completed image can be found at `~/cheri/output/fett-cheribsd-riscv64-purecap.img`.  Make sure to save a copy before `run-fett` if you want to publish an image.
 
-Note: while it looks like a bug, we gdb-riscv64-hybrid installs a hybrid `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries.
+Note: while it looks like a bug, `kgdb-riscv64-hybrid` installs a hybrid `kgdb` and `gdb` in the purecap rootfs.  We don't currently support purecap `gdb`, but the hybrid version can debug purecap binaries. If building on an non-FreeBSD system, it will be necessary to use the `gdb-riscv64-hybrid` target instead as `kgdb` does not build without some FreeBSD headers.
 
 The `fett-config` and `fett-voting` targets currently require repos which are not open source.  We hope to correct this in the future.  If they are skipped a bootable image will result, but the voting system will not run and startup and configure files for FETT binaries will be missing.
 

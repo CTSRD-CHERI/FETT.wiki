@@ -3,7 +3,7 @@ This design is completely open-source, and can be found at https://github.com/ac
 For the Connectal-based design, the following AFIs are my current release versions:
 
 * GFE (called src_AWS_P2): agfi-028129ba2ca8ee549
-* SRI-Cambridge (called src_AWS_P2_CHERI): agfi-067da3348845709e4
+* SRI-Cambridge (called src_AWS_P2_CHERI): agfi-026d853003d6c433a
 
 Both AFIs should be public, and in both us-east-1 (where I have been working) and us-west-2.
 

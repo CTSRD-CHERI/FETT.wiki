@@ -5,7 +5,7 @@ For the Connectal-based design, the following AFIs are my current release versio
 * GFE (called src_AWS_P2): agfi-028129ba2ca8ee549
 * SRI-Cambridge (called src_AWS_P2_CHERI): agfi-026d853003d6c433a
 
-Both AFIs should be public, and in both us-east-1 (where I have been working) and us-west-2.
+Both AFIs should be public, and in all of us-east-1 (where I have been working), us-west-2 and eu-west-1.
 
 For running these bitstreams:
 

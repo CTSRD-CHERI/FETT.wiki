@@ -21,13 +21,13 @@ For running these bitstreams:
 For 6, you should also pass `--block rootfs.img` to create a VirtIO block device backed by the given raw disk image when booting a full OS. By default, you will get user-mode networking (i.e. a SLiRP-based "NAT", which notably lacks support for raw ICMP, so do not bother trying to ping across it), but you can pass `--tun tap0` to use a real TUN/TAP interface instead (see the section later). My full command line is:
 
 ```
-build/ssith_aws_fpga --dtb build/devicetree.dtb --elf bbl --block rootfs.img --tun tap0
-```
-
-More recently, I have added support for loading multiple ELF files (and doing so with a proper ELF loader that supports kernels with a mix of virtual and physical addresses). This allows BBL to be configured using `--without-payload` (added upstream earlier this year by me), which then behaves in the same way as OpenSBI's fw_jump for those who know how that works. Essentially, the kernel is no longer embedded in BBL, and instead is linked and loaded at a pre-defined address (DRAM + 2 MiB on RV64, so 0xC0200000) so that BBL can just jump to it. This is far nicer for development, and is how we always boot CheriBSD on QEMU and the VCU118 (as I deliberately added a multiple file feature to netboot for this). The SRI/Cambridge files committed to SSITH-FETT-Binaries are configured in this way, so both BBL and the kernel must be provided on the command line like so:
-
-```
 build/ssith_aws_fpga --dtb build/devicetree.dtb --elf bbl --elf kernel --block rootfs.img --tun tap0
+```
+
+This relies on BBL being configured using `--without-payload` (added upstream in early 2020 by me), which behaves in the same way as OpenSBI's fw_jump for those who know how that works. Essentially, the kernel is no longer embedded in BBL, and instead is linked and loaded at a pre-defined address (DRAM + 2 MiB on RV64, so 0xC0200000) so that BBL can just jump to it. This is far nicer for development, and is how we always boot CheriBSD on QEMU and the VCU118 (as I deliberately added a multiple file feature to netboot for this). The SRI/Cambridge files committed to SSITH-FETT-Binaries are configured in this way. However, if you wish to boot a BBL with an embedded kernel, that is still supported, using:
+
+```
+build/ssith_aws_fpga --dtb build/devicetree.dtb --elf bbl --block rootfs.img --tun tap0
 ```
 
 ~Do *not* send Ctrl-C etc to the root console; the host's terminal is left in cooked mode and so that will deliver SIGINT to the host software and kill it, rather than sending a raw ^C over the emulated UART.~ As of commit 93b9cd8, ssith_aws_fpga now provides a QEMU-like experience. The terminal is put into raw mode so control sequences pass through unaffected, except for Ctrl-A, which is used as a prefix; Ctrl-A X will exit, and Ctrl-A Ctrl-A will send a Ctrl-A to the UART.

@@ -30,7 +30,7 @@ This relies on BBL being configured using `--without-payload` (added upstream in
 build/ssith_aws_fpga --dtb build/devicetree.dtb --elf bbl --block rootfs.img --tun tap0
 ```
 
-~Do *not* send Ctrl-C etc to the root console; the host's terminal is left in cooked mode and so that will deliver SIGINT to the host software and kill it, rather than sending a raw ^C over the emulated UART.~ As of commit 93b9cd8, ssith_aws_fpga now provides a QEMU-like experience. The terminal is put into raw mode so control sequences pass through unaffected, except for Ctrl-A, which is used as a prefix; Ctrl-A X will exit, and Ctrl-A Ctrl-A will send a Ctrl-A to the UART.
+ssith_aws_fpga provides a QEMU-like experience. The terminal is put into raw mode so control sequences pass through unaffected, except for Ctrl-A, which is used as a prefix; Ctrl-A X will exit, and Ctrl-A Ctrl-A will send a Ctrl-A to the UART.
 
 GFE-configured kernels and BBLs should work on the hardware, as the same SoC map is in use (in terms of where memory is), but of course you should make sure to include VirtIO drivers if they aren't already, otherwise you will only have a UART. I have been using the following FreeBSD kernel config based on the existing GENERIC config:
 

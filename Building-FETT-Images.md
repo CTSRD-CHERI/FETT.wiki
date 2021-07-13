@@ -17,9 +17,9 @@ Ideally we'd have a single target, but due to gdb being hybrid, the first two st
 $ cheribuild cheribsd-fett
 $ cheribuild cheribsd-fett-riscv64-hybrid
 $ cheribuild kgdb-riscv64-hybrid
-$ cheribuild bash-riscv64-purecap
+$ cheribuild fett-bash
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
-$ cheribuild disk-image-fett --clean
+$ cheribuild disk-image-fett
 ```
 This this will result in an image and kernel suitable for booting with QEMU or on an F1 instance.  Booting in QEMU can be done with
 ```

@@ -9,7 +9,7 @@ All of these are build with [`cheribuild`](https://github.com/CTSRD-CHERI/cherib
 Build a suitable BBL with the command `cheribuild bbl-fett`.  In a default configuration the built BBL will be installed in `~/cheri/output/sdk/bbl-fett/riscv64-purecap/bbl`.
 
 ## CheriBSD kernel
-Built as part of the root filesystem below and installed by default at `~/cheri/output/rootfs-riscv64-purecap/boot/kernel.CHERI_FETT/kernel`
+Built as part of the root filesystem below and installed by default at `~/cheri/output/rootfs-fett-init-zero-riscv64-purecap/boot/kernel.CHERI_FETT/kernel`
 
 ## CheriBSD root filesystem
 Ideally we'd have a single target, but due to gdb being hybrid, the first two steps must be performed before the others. The three between `cheribsd-fett-riscv64-hybrid` and `disk-image-fett` may be combined into a single command. To build pure capability kernels, add `--cheribsd-fett/pure-cap-kernel` to the first command line.  Likewise, to support temporal safety, add `--cheribsd-fett/caprevoke-kernel`.
@@ -35,7 +35,7 @@ The `fett-config` and `fett-voting` targets currently require repos which are no
 #### Unable to find `makefs`
 Sometimes `cheribuild` can't find the `makefs` command when building disk images. You can work around this putting something like the following in the environment (you can search the `~/cheri/build` directory for `makefs` installed under `.../tmp/usr/sbin/` as it will be built for the host):
 ```
-MAKEFS_CMD=/home/USERNAME/git/cheri/build/cheribsd-init-zero-riscv64-purecap-build/home/USERNAME/cheri/cheribsd/riscv.riscv64c/tmp/usr/sbin/makefs
+MAKEFS_CMD=/home/USERNAME/git/cheri/build/cheribsd-fett-init-zero-riscv64-purecap-build/home/USERNAME/cheri/cheribsd/riscv.riscv64c/tmp/usr/sbin/makefs
 ```
 #### Ubuntu `/usr/bin/cc`
 On some Ubuntu systems /usr/bin/cc confuses the FreeBSD (and thus CheriBSD) build system's attempt to determine if it is GCC or Clang.  You can work around this by first building LLVM:

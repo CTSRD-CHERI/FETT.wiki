@@ -15,7 +15,7 @@ Built as part of the root filesystem below and installed by default at `~/cheri/
 Ideally we'd have a single target, but due to gdb being hybrid, the first two steps must be performed before the others. The three between `cheribsd-fett-riscv64-hybrid` and `disk-image-fett` may be combined into a single command. To build pure capability kernels, add `--cheribsd-fett/pure-cap-kernel` to the first command line.  Likewise, to support temporal safety, add `--cheribsd-fett/caprevoke-kernel`.
 ```
 $ cheribuild cheribsd-fett
-$ cheribuild cheribsd-fett-riscv64-hybrid
+$ cheribuild cheribsd-riscv64-hybrid
 $ cheribuild kgdb-riscv64-hybrid
 $ cheribuild fett-bash
 $ cheribuild fett-zlib fett-openssl fett-sqlite fett-openssh fett-nginx fett-sqlbox fett-kcgi fett-voting fett-config
